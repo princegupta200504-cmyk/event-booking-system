@@ -1,6 +1,42 @@
+// import express from "express";
+// import cors from "cors";
+// import dotenv from "dotenv";
+// import path from "path";
+// import { fileURLToPath } from "url";
+
+// import authRoutes from "./routes/authRoutes.js";
+// import eventRoutes from "./routes/eventRoutes.js";
+// import bookingRoutes from "./routes/bookingRoutes.js";
+// import uploadRoutes from "./routes/uploadRoutes.js";
+
+// dotenv.config();
+// const app = express();
+
+// // Helpers for __dirname (because ES Modules)
+// const __filename = fileURLToPath(import.meta.url);
+// const __dirname = path.dirname(__filename);
+
+// // Middlewares
+// app.use(cors());
+// app.use(express.json());
+
+// // Serve uploaded images statically
+// // app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
+// app.use('/api/upload', uploadRoutes);
 
 
 
+
+// // Routes
+// app.use("/api/auth", authRoutes);
+// app.use("/api/events", eventRoutes);
+// app.use("/api/bookings", bookingRoutes);
+
+// // Server
+// const PORT = process.env.PORT || 5000;
+// app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
 
 import express from "express";
 import cors from "cors";
@@ -25,15 +61,19 @@ app.use(cors());
 app.use(express.json());
 
 // Serve uploaded images statically
-// app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-app.use('/api/upload', uploadRoutes);
+// Root route
+app.get("/", (req, res) => {
+  res.json({
+    status: "OK",
+    message: "Event Booking API is running",
+    routes: ["/api/events", "/api/auth", "/api/bookings", "/api/upload"]
+  });
+});
 
-
-
-
-// Routes
+// API Routes
+app.use("/api/upload", uploadRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/bookings", bookingRoutes);
