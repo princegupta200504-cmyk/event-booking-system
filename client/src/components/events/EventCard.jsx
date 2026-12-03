@@ -4,7 +4,7 @@
 // import { motion } from "framer-motion";
 
 // export default function EventCard({ ev }) {
-//   const backendUrl = "http://localhost:5000"; // ✅ backend URL
+//   const backendUrl = "https://event-booking-system-w1t4.onrender.com"; // ✅ backend URL
 //   let imageUrl = null;
 
 //   // ✅ Check if `ev.img` is a full URL or just a filename
@@ -80,7 +80,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 export default function EventCard({ ev }) {
-  const backendUrl = "http://localhost:5000"; // ✅ backend URL
+  const backendUrl = "https://event-booking-system-w1t4.onrender.com"; // ✅ backend URL
   let imageUrl = null;
 
   // ✅ Check if `ev.img` is a full URL or just a filename
@@ -94,10 +94,10 @@ export default function EventCard({ ev }) {
 
   return (
     <motion.div
-      whileHover={{ 
+      whileHover={{
         scale: 1.03,
         y: -4,
-        boxShadow: "0px 10px 30px rgba(16, 185, 129, 0.15)" 
+        boxShadow: "0px 10px 30px rgba(16, 185, 129, 0.15)"
       }}
       whileTap={{ scale: 0.98 }}
       className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl shadow-slate-950/50 flex flex-col transition-all duration-300"
@@ -122,7 +122,7 @@ export default function EventCard({ ev }) {
         <h3 className="text-xl font-bold text-slate-100 mb-2 tracking-tight">
           {ev.title}
         </h3>
-        
+
         <div className="space-y-1 mb-4">
           <p className="text-sm text-slate-400 flex items-center gap-2">
             <span>📅</span> {new Date(ev.date).toLocaleString()}
@@ -137,11 +137,10 @@ export default function EventCard({ ev }) {
             ₹{ev.price}
           </span>
           <span
-            className={`text-xs px-2.5 py-1 rounded-full font-semibold border ${
-              ev.available_seats > 0
+            className={`text-xs px-2.5 py-1 rounded-full font-semibold border ${ev.available_seats > 0
                 ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
                 : "bg-rose-400/10 text-rose-400 border-rose-400/20"
-            }`}
+              }`}
           >
             {ev.available_seats > 0 ? `${ev.available_seats} seats` : "Sold Out"}
           </span>

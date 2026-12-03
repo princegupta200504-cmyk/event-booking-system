@@ -12,7 +12,7 @@ import {
 } from "../models/EventModel.js";
 
 // ================== Config ==================
-const BASE_URL = process.env.BASE_URL || "http://localhost:5000";
+const BASE_URL = process.env.BASE_URL || "https://event-booking-system-w1t4.onrender.com";
 
 // ================== Multer Config ==================
 const storage = multer.diskStorage({

@@ -102,7 +102,7 @@
 //                 <img
 //                   src={b.event_image.startsWith('http') 
 //                     ? b.event_image 
-//                     : `http://localhost:5000${b.event_image.startsWith("/uploads/") ? b.event_image : "/uploads/" + b.event_image}`
+//                     : `https://event-booking-system-w1t4.onrender.com${b.event_image.startsWith("/uploads/") ? b.event_image : "/uploads/" + b.event_image}`
 //                   }
 //                   alt={b.event_title}
 //                   className="w-full h-40 object-cover rounded-xl mb-4 shadow-md border border-emerald-500/10"
@@ -245,7 +245,7 @@ export default function BookingPage() {
   return (
     // EXACT BACKGROUND COLOR MATCH FROM YOUR LANDING PAGE
     <div className="relative bg-slate-950 bg-gradient-to-tr from-slate-950 via-indigo-950/30 to-slate-900 text-white scroll-smooth min-h-screen overflow-hidden px-6 py-20">
-      
+
       {/* EXACT FLOATING BACKGROUND ORBS MATCH FROM YOUR LANDING PAGE */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-500/10 rounded-full mix-blend-screen filter blur-[120px] animate-pulse"></div>
@@ -306,9 +306,9 @@ export default function BookingPage() {
                 {/* Event Image */}
                 {b.event_image && !imageErrors.has(b.id) ? (
                   <img
-                    src={b.event_image.startsWith('http') 
-                      ? b.event_image 
-                      : `http://localhost:5000${b.event_image.startsWith("/uploads/") ? b.event_image : "/uploads/" + b.event_image}`
+                    src={b.event_image.startsWith('http')
+                      ? b.event_image
+                      : `https://event-booking-system-w1t4.onrender.com${b.event_image.startsWith("/uploads/") ? b.event_image : "/uploads/" + b.event_image}`
                     }
                     alt={b.event_title}
                     className="w-full h-40 object-cover rounded-xl mb-4 shadow-md border border-white/5"
@@ -342,11 +342,10 @@ export default function BookingPage() {
                   <p>
                     📌 <b>Status:</b>{" "}
                     <span
-                      className={`px-2 py-1 rounded-lg text-xs font-semibold ${
-                        b.status === "cancelled"
+                      className={`px-2 py-1 rounded-lg text-xs font-semibold ${b.status === "cancelled"
                           ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
                           : "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
-                      }`}
+                        }`}
                     >
                       {b.status}
                     </span>

@@ -10,7 +10,7 @@ export default function LandingPage() {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/events");
+        const res = await axios.get("https://event-booking-system-w1t4.onrender.com/api/events");
         setRecentEvents(res.data); // assuming backend returns an array
       } catch (err) {
         console.error("Failed to fetch events:", err);
@@ -25,7 +25,7 @@ export default function LandingPage() {
   return (
     // Updated Background Combo: Slate-950 into an organic Indigo/Slate mesh gradient
     <div className="relative bg-slate-950 bg-gradient-to-tr from-slate-950 via-indigo-950/30 to-slate-900 text-white scroll-smooth min-h-screen overflow-hidden">
-      
+
       {/* Background Floating Ambient Orbs */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-500/10 rounded-full mix-blend-screen filter blur-[120px] animate-pulse"></div>
@@ -36,7 +36,7 @@ export default function LandingPage() {
       {/* Hero Section */}
       <section className="flex flex-col items-center justify-center text-center py-28 px-6 relative z-10">
         <h1 className="text-5xl md:text-6xl font-extrabold mb-4 text-white drop-shadow-md">
-        Smart Event Booking 🎉
+          Smart Event Booking 🎉
         </h1>
         <p className="text-lg md:text-xl text-white opacity-95 mb-8 max-w-2xl">
           Discover events, book your seats instantly, and manage reservations — all in one place.
